@@ -1,0 +1,48 @@
+MENAMBAHKAN MENU "TRANSAKSI" DAN "LAPORAN"
+==========================================
+
+LANGKAH 1 - Salin file
+  Ekstrak zip ini ke C:\laragon\www\  (folder tokobaju_laravel akan bergabung).
+  Hanya 3 file BARU yang ditambahkan, tidak ada file milikmu yang ditimpa:
+    app\Http\Controllers\ReportController.php
+    resources\views\admin\transactions\index.blade.php
+    resources\views\admin\reports\index.blade.php
+
+LANGKAH 2 - Tambah route  (buka routes\web.php)
+  a) Di bagian atas, di antara baris "use ...", tambahkan:
+
+     use App\Http\Controllers\ReportController;
+
+  b) Cari grup berikut (yang berisi admin.products dan admin.orders):
+
+     Route::middleware('role:admin,super_admin')->prefix('admin')->name('admin.')->group(function () {
+
+     Di DALAM grup itu (misalnya tepat di bawah baris route orders), tambahkan:
+
+        Route::get('/transaksi', [ReportController::class, 'transactions'])->name('transactions.index');
+        Route::get('/laporan', [ReportController::class, 'sales'])->name('reports.index');
+        Route::get('/laporan/export', [ReportController::class, 'export'])->name('reports.export');
+
+LANGKAH 3 - Tambah menu  (buka resources\views\layouts\app.blade.php)
+  Jika memakai menu samping (sidebar): di array $menu untuk admin/super admin,
+  tambahkan dua baris ini di bawah menu 'Pesanan':
+
+            ['admin.transactions.index', 'Transaksi', '💳', 'admin.transactions*'],
+            ['admin.reports.index', 'Laporan', '📊', 'admin.reports*'],
+
+  Jika masih memakai menu atas (navbar) biasa, tambahkan di dalam blok menu
+  yang hanya tampil untuk admin / super admin:
+
+            <a href="{{ route('admin.transactions.index') }}">Transaksi</a>
+            <a href="{{ route('admin.reports.index') }}">Laporan</a>
+
+LANGKAH 4 - Bersihkan cache, lalu jalankan
+     php artisan optimize:clear
+     php artisan serve
+
+CARA PAKAI
+  - Menu Transaksi : daftar semua transaksi, filter tanggal / status / nama atau nomor pesanan.
+  - Menu Laporan   : laporan penjualan per periode (pendapatan dihitung dari pesanan berstatus
+                     "Selesai"), rincian per status, penjualan per hari, 10 produk terlaris.
+                     Tombol "Cetak / Simpan PDF" dan "Unduh Excel (CSV)" ada di halaman itu.
+  - Hanya Admin dan Super Admin yang bisa membuka kedua halaman ini.

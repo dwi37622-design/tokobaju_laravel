@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8f8f8;
+    color: #333;
+}
+
+nav {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #d16b85;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 25px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(120deg, #f5cbd6, #fce8ed);
+    padding: 90px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #633b49;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero img {
+    width: 300px;
+    max-width: 100%;
+    border-radius: 15px;
+}
+
+.btn {
+    display: inline-block;
+    background: #d16b85;
+    color: white;
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.container {
+    padding: 50px 8%;
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #633b49;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #ddd;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.no-image {
+    width: 100%;
+    height: 250px;
+    background: #f3e5e9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #956575;
+}
+
+.card h3 {
+    margin: 15px 0 10px;
+}
+
+.price {
+    color: #d16b85;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.stock {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.empty {
+    text-align: center;
+    color: #777;
+    padding: 30px;
+}
+
+footer {
+    background: #633b49;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+/* Foto produk */
+.products .card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border-radius: 10px;
+}
+
+/* Kotak jika foto tidak tersedia */
+.no-image {
+    width: 100%;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f1f1;
+    color: #777;
+    border-radius: 10px;
+}
